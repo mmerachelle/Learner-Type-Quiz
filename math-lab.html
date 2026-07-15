@@ -1,0 +1,1352 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Math Practice Lab — Built for Brains That Learn Differently 🧮</title>
+<meta property="og:title" content="Math Practice Lab 🧮">
+<meta property="og:description" content="6th grade math practice, one confident step at a time. Visual models, no pressure timers, and built-in breaks — designed for neurodivergent learners.">
+<meta property="og:url" content="https://hopethroughmusic.online">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,700;0,9..144,900;1,9..144,400&family=Nunito:wght@400;600;700;800;900&family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --ink:      #1C1408;
+  --cream:    #FDF8EE;
+  --warm:     #FFFCF5;
+  --sage:     #5C7E62;
+  --sage2:    #8AB090;
+  --sage3:    #C8DFCA;
+  --gold:     #C98A2E;
+  --gold2:    #E4AF5C;
+  --gold3:    #FAE8C4;
+  --rose:     #C4635C;
+  --rose2:    #E8A09A;
+  --rose3:    #FAE4E2;
+  --sky:      #4878A2;
+  --sky2:     #82B0CC;
+  --sky3:     #DCF0F8;
+  --plum:     #7B5EA0;
+  --plum2:    #B09CCE;
+  --plum3:    #EDE8F8;
+  --amber:    #B86830;
+  --amber2:   #D8946A;
+  --amber3:   #FAE8D8;
+  --border:   rgba(80,60,20,.1);
+  --sh:       0 6px 40px rgba(28,20,8,.09);
+  --fs-scale: 1;
+  --focus:    #2B6CB0;
+}
+:root.calm {
+  --gold2: #C9B48C;
+  --rose2: #C9A6A2;
+  --sky2:  #9BB7C7;
+  --plum2: #B3A8C4;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  font-family:'Nunito',sans-serif;
+  background:var(--cream);color:var(--ink);
+  min-height:100vh;
+  font-size:calc(16px * var(--fs-scale));
+  transition:background .3s;
+}
+body.dyslexia-font, body.dyslexia-font *{font-family:'Atkinson Hyperlegible',sans-serif !important;}
+:root.reduce-motion *{animation:none !important;transition:none !important;scroll-behavior:auto !important;}
+body::before{
+  content:'';position:fixed;inset:0;
+  background:
+    radial-gradient(ellipse 80% 60% at 15% 10%,rgba(92,126,98,.08) 0%,transparent 60%),
+    radial-gradient(ellipse 60% 50% at 88% 80%,rgba(201,138,46,.07) 0%,transparent 55%),
+    radial-gradient(ellipse 50% 60% at 55% 45%,rgba(123,94,160,.04) 0%,transparent 60%);
+  pointer-events:none;z-index:0;
+}
+:root.calm body::before{display:none;}
+a{color:var(--sage);}
+button{font-family:inherit;}
+button:focus-visible, a:focus-visible, input:focus-visible, [tabindex]:focus-visible{
+  outline:3px solid var(--focus); outline-offset:2px;
+}
+.wrap{max-width:700px;margin:0 auto;padding:16px 18px 60px;position:relative;z-index:1;}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;}
+
+/* ── HEADER ── */
+.hdr{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;padding:20px 0 8px;}
+.hdr-titles{flex:1;}
+.hdr-kicker{
+  font-family:'Fraunces',serif;font-size:12px;font-weight:700;
+  color:var(--sage);letter-spacing:.8px;opacity:.75;text-decoration:none;display:inline-block;margin-bottom:6px;
+}
+.hdr h1{
+  font-family:'Fraunces',serif;font-size:clamp(24px,5.5vw,34px);
+  font-weight:900;line-height:1.15;color:var(--ink);
+}
+.hdr .sub{font-size:14.5px;color:#6B5840;line-height:1.55;margin-top:6px;max-width:480px;}
+.gear-btn{
+  background:var(--warm);border:1px solid var(--border);border-radius:14px;
+  width:46px;height:46px;font-size:20px;cursor:pointer;flex-shrink:0;
+  box-shadow:var(--sh);transition:transform .15s;
+}
+.gear-btn:hover{transform:rotate(20deg);}
+
+/* ── CARD ── */
+.card{
+  background:var(--warm);border-radius:24px;
+  border:1px solid var(--border);box-shadow:var(--sh);
+  animation:cardIn .4s cubic-bezier(.22,1,.36,1);
+}
+@keyframes cardIn{from{opacity:0;transform:translateY(14px);}to{opacity:1;transform:translateY(0);}}
+
+/* ── SKILL MAP ── */
+.section-title{
+  font-family:'Fraunces',serif;font-weight:800;font-size:18px;
+  margin:26px 0 12px;display:flex;align-items:center;gap:8px;
+}
+.section-note{font-size:13px;color:#8a7a5a;margin:-8px 0 14px;}
+.skill-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+@media(max-width:560px){.skill-grid{grid-template-columns:1fr;}}
+.skill-card{
+  padding:16px 16px 14px;cursor:pointer;text-align:left;width:100%;
+  border:1px solid var(--border);background:var(--warm);
+  display:flex;flex-direction:column;gap:8px;
+}
+.skill-card:hover{transform:translateY(-2px);box-shadow:0 10px 28px rgba(28,20,8,.12);}
+.skill-top{display:flex;align-items:center;gap:10px;}
+.skill-icon{
+  width:38px;height:38px;border-radius:11px;display:flex;align-items:center;justify-content:center;
+  font-size:19px;background:var(--sage3);flex-shrink:0;
+}
+.skill-name{font-family:'Fraunces',serif;font-weight:800;font-size:15.5px;}
+.skill-blurb{font-size:12.5px;color:#6B5840;line-height:1.45;}
+.skill-progress-row{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:2px;}
+.mastery-pill{
+  font-size:10.5px;font-weight:800;letter-spacing:.3px;text-transform:uppercase;
+  padding:3px 9px;border-radius:100px;background:var(--sage3);color:var(--sage);
+}
+.mastery-pill.m1{background:#EFE9DA;color:#8a7a5a;}
+.mastery-pill.m2{background:var(--sky3);color:var(--sky);}
+.mastery-pill.m3{background:var(--gold3);color:var(--gold);}
+.mastery-pill.m4{background:var(--sage3);color:var(--sage);}
+.mini-bar{flex:1;height:5px;background:rgba(92,126,98,.14);border-radius:100px;overflow:hidden;max-width:70px;}
+.mini-fill{height:100%;background:linear-gradient(90deg,var(--sage2),var(--gold2));border-radius:100px;}
+
+/* ── SETTINGS PANEL ── */
+.overlay{position:fixed;inset:0;background:rgba(28,20,8,.35);z-index:40;display:none;}
+.overlay.open{display:block;}
+.panel{
+  position:fixed;top:0;right:0;bottom:0;width:min(380px,92vw);
+  background:var(--cream);z-index:41;box-shadow:-10px 0 40px rgba(28,20,8,.2);
+  transform:translateX(100%);transition:transform .3s cubic-bezier(.22,1,.36,1);
+  overflow-y:auto;padding:22px 22px 60px;
+}
+.panel.open{transform:translateX(0);}
+.panel-hdr{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px;}
+.panel-hdr h2{font-family:'Fraunces',serif;font-size:20px;font-weight:800;}
+.panel-close{background:none;border:none;font-size:22px;cursor:pointer;color:var(--ink);width:36px;height:36px;}
+.setting-group{margin-bottom:24px;}
+.setting-group h3{font-size:12px;font-weight:900;text-transform:uppercase;letter-spacing:1px;color:var(--gold);margin-bottom:10px;}
+.setting-row{margin-bottom:14px;}
+.setting-label{font-size:14px;font-weight:700;display:block;margin-bottom:6px;}
+.setting-desc{font-size:12px;color:#8a7a5a;margin-bottom:8px;line-height:1.4;}
+.opt-row{display:flex;gap:6px;flex-wrap:wrap;}
+.opt-btn{
+  border:1.5px solid var(--border);background:var(--warm);border-radius:10px;
+  padding:8px 12px;font-size:13px;font-weight:700;cursor:pointer;color:var(--ink);
+}
+.opt-btn.active{background:var(--sage);border-color:var(--sage);color:#fff;}
+.toggle-row{display:flex;align-items:center;justify-content:space-between;gap:10px;}
+.toggle{
+  width:46px;height:26px;border-radius:100px;background:#DCD3BC;position:relative;
+  border:none;cursor:pointer;flex-shrink:0;
+}
+.toggle.on{background:var(--sage);}
+.toggle::after{
+  content:'';position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;
+  background:#fff;transition:transform .2s;box-shadow:0 1px 4px rgba(0,0,0,.25);
+}
+.toggle.on::after{transform:translateX(20px);}
+
+/* ── PRACTICE SCREEN ── */
+.screen{display:none;}
+.screen.active{display:block;}
+.prac-top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px;flex-wrap:wrap;}
+.back-link{background:none;border:none;font-weight:800;font-size:13px;color:var(--sage);cursor:pointer;padding:6px 0;}
+.prac-mid{display:flex;align-items:center;gap:10px;font-size:13px;font-weight:800;color:#8a7a5a;}
+.prac-timer{font-variant-numeric:tabular-nums;}
+.breather-btn{background:var(--plum3);border:1px solid var(--plum2);color:var(--plum);border-radius:100px;padding:7px 13px;font-size:12.5px;font-weight:800;cursor:pointer;}
+.prog-wrap{margin:0 0 16px;}
+.prog-bar{height:7px;background:rgba(92,126,98,.14);border-radius:100px;overflow:hidden;}
+.prog-fill{height:100%;background:linear-gradient(90deg,var(--sage2),var(--gold2));border-radius:100px;transition:width .3s;}
+
+.q-card{padding:30px 26px 26px;text-align:center;}
+.q-skillname{font-size:12px;font-weight:800;letter-spacing:1px;text-transform:uppercase;color:var(--gold);margin-bottom:10px;}
+.q-prompt{font-family:'Fraunces',serif;font-size:clamp(21px,5vw,28px);font-weight:800;line-height:1.35;margin-bottom:6px;}
+.viz-toggle-row{margin:14px 0 6px;}
+.viz-btn{background:var(--sky3);border:1px solid var(--sky2);color:var(--sky);border-radius:100px;padding:7px 14px;font-size:12.5px;font-weight:800;cursor:pointer;}
+.viz-area{margin-top:12px;}
+
+.choices{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:22px;}
+@media(max-width:420px){.choices{grid-template-columns:1fr;}}
+.choice-btn{
+  background:var(--warm);border:2px solid var(--border);border-radius:16px;
+  padding:16px 14px;font-size:17px;font-weight:800;cursor:pointer;color:var(--ink);
+  display:flex;align-items:center;gap:10px;text-align:left;
+}
+.choice-key{
+  width:22px;height:22px;border-radius:7px;background:var(--sage3);color:var(--sage);
+  font-size:11px;font-weight:900;display:flex;align-items:center;justify-content:center;flex-shrink:0;
+}
+.choice-btn:hover:not(:disabled){border-color:var(--sage2);}
+.choice-btn:disabled{cursor:default;}
+.choice-btn.correct{background:var(--sage3);border-color:var(--sage);}
+.choice-btn.wrong{background:var(--rose3);border-color:var(--rose2);}
+.choice-btn.reveal{background:var(--gold3);border-color:var(--gold2);}
+
+.feedback{margin-top:18px;text-align:left;border-radius:16px;padding:16px 18px;display:none;}
+.feedback.show{display:block;}
+.feedback.good{background:var(--sage3);}
+.feedback.oops{background:var(--rose3);}
+.feedback-msg{font-weight:800;font-size:15px;margin-bottom:4px;}
+.feedback-explain{font-size:13.5px;line-height:1.5;color:#4a3d24;}
+.feedback-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;}
+.fbtn{border-radius:100px;padding:9px 16px;font-size:13px;font-weight:800;cursor:pointer;border:none;}
+.fbtn-primary{background:var(--ink);color:var(--gold2);}
+.fbtn-secondary{background:var(--warm);color:var(--ink);border:1.5px solid var(--border);}
+
+/* ── BREATHER / SUMMARY ── */
+.breather-card{padding:50px 30px;text-align:center;}
+.breath-circle{
+  width:120px;height:120px;border-radius:50%;margin:20px auto 26px;
+  background:radial-gradient(circle,var(--sky3),var(--sky2));
+  animation:breathe 8s ease-in-out infinite;
+}
+:root.reduce-motion .breath-circle{animation:none;}
+@keyframes breathe{0%,100%{transform:scale(.75);}50%{transform:scale(1.15);}}
+.breather-card h2{font-family:'Fraunces',serif;font-size:24px;margin-bottom:10px;}
+.breather-card p{color:#6B5840;font-size:14.5px;line-height:1.6;max-width:340px;margin:0 auto 24px;}
+
+.summary-card{padding:40px 28px;text-align:center;}
+.summary-emoji{font-size:44px;margin-bottom:10px;}
+.summary-card h2{font-family:'Fraunces',serif;font-size:24px;margin-bottom:8px;}
+.summary-stat{font-size:15.5px;color:#4a3d24;line-height:1.6;margin-bottom:6px;}
+.summary-levelup{background:var(--gold3);color:var(--amber);border-radius:14px;padding:12px 16px;font-weight:800;font-size:14px;margin:16px 0;}
+.summary-actions{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:22px;}
+
+/* ── VISUAL MODELS ── */
+.viz-label{font-size:12px;font-weight:800;color:#8a7a5a;margin:8px 0 4px;text-transform:uppercase;letter-spacing:.4px;}
+.viz-array{display:grid;gap:4px;max-width:280px;margin:6px auto;}
+.viz-dot{width:100%;aspect-ratio:1;border-radius:50%;background:var(--sage2);}
+.viz-fracbar{display:flex;width:min(260px,90%);height:36px;border:2.5px solid var(--ink);border-radius:8px;overflow:hidden;margin:8px auto;}
+.viz-fracbar span{flex:1;border-right:1.5px solid rgba(28,20,8,.15);}
+.viz-fracbar span:last-child{border-right:none;}
+.viz-fracbar span.filled{background:var(--gold2);}
+.viz-blockrow{display:flex;flex-wrap:wrap;gap:3px;margin:4px auto 10px;max-width:280px;justify-content:center;}
+.viz-block{width:16px;height:16px;border-radius:4px;}
+.viz-more{font-size:11px;color:#8a7a5a;align-self:center;margin-left:4px;}
+.viz-pctgrid{display:grid;grid-template-columns:repeat(10,1fr);gap:2px;width:150px;margin:8px auto;}
+.viz-pctgrid span{width:100%;padding-top:100%;display:block;border-radius:2px;background:rgba(92,126,98,.1);}
+.viz-pctgrid span.on{background:var(--gold2);}
+.viz-chiprow{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin:8px 0;}
+.viz-chip{background:var(--sage3);color:var(--ink);font-weight:800;padding:6px 11px;border-radius:10px;font-size:14px;}
+.viz-chip-hl{background:var(--gold2);color:#3C2C14;}
+.viz-chip-common{background:var(--sky3);}
+.viz-areamodel{border-collapse:collapse;margin:10px auto;}
+.viz-areamodel td{border:2px solid var(--border);padding:9px 13px;text-align:center;font-weight:800;font-size:14px;}
+.viz-areamodel .am-head{background:var(--sage3);color:var(--sage);}
+.viz-areamodel .am-cell{background:var(--warm);}
+.viz-numberline-wrap{overflow-x:auto;padding:22px 10px 10px;}
+.viz-numberline{position:relative;display:flex;}
+.nl-tick{position:relative;text-align:center;flex-shrink:0;}
+.nl-mark{width:2px;height:14px;background:rgba(28,20,8,.22);margin:0 auto;}
+.nl-zero .nl-mark{background:var(--ink);height:20px;}
+.nl-num{font-size:10px;margin-top:3px;color:#8a7a5a;font-weight:700;}
+.nl-point .nl-dot{position:absolute;top:-13px;left:50%;transform:translateX(-50%);width:10px;height:10px;border-radius:50%;background:var(--rose);}
+.nl-arrow{position:absolute;top:-9px;height:3px;background:var(--rose2);border-radius:100px;}
+
+/* ── FOOTER ── */
+footer{text-align:center;font-size:12px;color:#A0906A;padding:36px 0 10px;}
+footer a{color:var(--sage);font-weight:700;text-decoration:none;}
+.top-note{
+  background:var(--sage3);color:var(--sage);border-radius:14px;padding:12px 16px;
+  font-size:13px;font-weight:700;margin:18px 0;line-height:1.5;
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="hdr">
+    <div class="hdr-titles">
+      <a class="hdr-kicker" href="index.html">✨ HOPE THROUGH MUSIC</a>
+      <h1>Math Practice Lab 🧮</h1>
+      <p class="sub">6th grade skills, one confident step at a time — with visual models, no punishing timers, and built-in breaks. Built for brains that learn differently.</p>
+    </div>
+    <button class="gear-btn" id="btnSettings" aria-label="Open settings" title="Settings">⚙️</button>
+  </header>
+
+  <!-- ══ SKILL MAP ══ -->
+  <div class="screen active" id="s-map">
+    <p class="top-note">💛 Pick any skill below — there's no wrong order. Change how the lab looks and feels anytime from the ⚙️ settings menu.</p>
+
+    <h2 class="section-title">🧱 Foundation Skills</h2>
+    <p class="section-note">Multiplication facts show up everywhere in 6th grade math — start here if facts still take extra thinking time.</p>
+    <div class="skill-grid" id="grid-foundation"></div>
+
+    <h2 class="section-title">📐 6th Grade Skills</h2>
+    <p class="section-note">Each one builds on multiplication &amp; division facts.</p>
+    <div class="skill-grid" id="grid-grade6"></div>
+  </div>
+
+  <!-- ══ PRACTICE ══ -->
+  <div class="screen" id="s-practice">
+    <div class="prac-top">
+      <button class="back-link" id="btnBack">← Back to skills</button>
+      <div class="prac-mid">
+        <span id="pracTimer" class="prac-timer" style="display:none;">⏱ 0:00</span>
+        <button class="breather-btn" id="btnBreather">🌿 Take a breather</button>
+      </div>
+    </div>
+    <div class="prog-wrap">
+      <div class="prog-bar"><div class="prog-fill" id="progFill" style="width:0%"></div></div>
+    </div>
+
+    <div class="card q-card">
+      <div class="q-skillname" id="qSkillName"></div>
+      <div class="q-prompt" id="qPrompt"></div>
+
+      <div class="viz-toggle-row" id="vizToggleRow" style="display:none;">
+        <button class="viz-btn" id="btnShowViz">👀 Show me a picture</button>
+      </div>
+      <div class="viz-area" id="vizArea"></div>
+
+      <div class="choices" id="choicesArea" role="group" aria-label="Answer choices"></div>
+
+      <div class="feedback" id="feedback" aria-live="polite">
+        <div class="feedback-msg" id="fbMsg"></div>
+        <div class="feedback-explain" id="fbExplain"></div>
+        <div class="feedback-actions" id="fbActions"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ BREATHER ══ -->
+  <div class="screen" id="s-breather">
+    <div class="card breather-card">
+      <div class="q-skillname">Pause for a moment</div>
+      <div class="breath-circle" aria-hidden="true"></div>
+      <h2>Nice work so far 🌿</h2>
+      <p id="breatherMsg">Take a slow breath in... and a slow breath out. Stretch, get some water, or just sit for a second. Come back whenever you're ready — nothing here is timed.</p>
+      <div class="summary-actions">
+        <button class="fbtn fbtn-primary" id="btnResume">I'm ready — keep going</button>
+        <button class="fbtn fbtn-secondary" id="btnEndFromBreather">End session here</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ SUMMARY ══ -->
+  <div class="screen" id="s-summary">
+    <div class="card summary-card">
+      <div class="summary-emoji" id="sumEmoji">🌟</div>
+      <h2>Nice work!</h2>
+      <div class="summary-stat" id="sumStat1"></div>
+      <div class="summary-stat" id="sumStat2"></div>
+      <div id="sumLevelUp"></div>
+      <div class="summary-actions">
+        <button class="fbtn fbtn-primary" id="btnAgain">Practice this again</button>
+        <button class="fbtn fbtn-secondary" id="btnToMap">Choose another skill</button>
+      </div>
+    </div>
+  </div>
+
+  <footer>Part of <a href="index.html">the Learner Type Quiz</a> · Made with 💛 by <a href="https://hopethroughmusic.online" target="_blank">Hope Through Music</a></footer>
+</div>
+
+<!-- ══ SETTINGS PANEL ══ -->
+<div class="overlay" id="overlay"></div>
+<div class="panel" id="panel" role="dialog" aria-label="Settings" aria-modal="true">
+  <div class="panel-hdr">
+    <h2>Settings</h2>
+    <button class="panel-close" id="btnPanelClose" aria-label="Close settings">✕</button>
+  </div>
+
+  <div class="setting-group">
+    <h3>Focus &amp; Pacing</h3>
+    <div class="setting-row">
+      <span class="setting-label">Session length</span>
+      <p class="setting-desc">How many questions before a session wraps up.</p>
+      <div class="opt-row" id="optSessionLength" data-setting="sessionLength">
+        <button class="opt-btn" data-val="5">Quick · 5</button>
+        <button class="opt-btn" data-val="10">Steady · 10</button>
+        <button class="opt-btn" data-val="15">Deep · 15</button>
+        <button class="opt-btn" data-val="0">No limit</button>
+      </div>
+    </div>
+    <div class="setting-row">
+      <span class="setting-label">Break reminders</span>
+      <p class="setting-desc">A gentle pause screen shows up after this many questions.</p>
+      <div class="opt-row" id="optBreakEvery" data-setting="breakEvery">
+        <button class="opt-btn" data-val="5">Every 5</button>
+        <button class="opt-btn" data-val="10">Every 10</button>
+        <button class="opt-btn" data-val="0">Off</button>
+      </div>
+    </div>
+    <div class="setting-row toggle-row">
+      <div>
+        <span class="setting-label">Show a stopwatch</span>
+        <p class="setting-desc" style="margin-bottom:0;">Counts up just for your own reference — never counts down, never penalizes.</p>
+      </div>
+      <button class="toggle" id="toggleTimer" data-setting="timerOn"></button>
+    </div>
+  </div>
+
+  <div class="setting-group">
+    <h3>Sensory Comfort</h3>
+    <div class="setting-row toggle-row">
+      <span class="setting-label">Reduce motion</span>
+      <button class="toggle" id="toggleMotion" data-setting="reduceMotion"></button>
+    </div>
+    <div class="setting-row toggle-row">
+      <span class="setting-label">Calm colors</span>
+      <button class="toggle" id="toggleCalm" data-setting="calmMode"></button>
+    </div>
+    <div class="setting-row toggle-row">
+      <span class="setting-label">Sound effects</span>
+      <button class="toggle" id="toggleSound" data-setting="soundOn"></button>
+    </div>
+    <div class="setting-row">
+      <span class="setting-label">Text size</span>
+      <div class="opt-row" id="optFontSize" data-setting="fontSize">
+        <button class="opt-btn" data-val="0.9">A-</button>
+        <button class="opt-btn" data-val="1">A</button>
+        <button class="opt-btn" data-val="1.15">A+</button>
+        <button class="opt-btn" data-val="1.3">A++</button>
+      </div>
+    </div>
+    <div class="setting-row toggle-row">
+      <span class="setting-label">Dyslexia-friendly font</span>
+      <button class="toggle" id="toggleDyslexia" data-setting="dyslexiaFont"></button>
+    </div>
+  </div>
+
+  <div class="setting-group">
+    <h3>Practice Style</h3>
+    <div class="setting-row">
+      <span class="setting-label">Visual models</span>
+      <p class="setting-desc">Arrays, number lines, fraction bars &amp; more.</p>
+      <div class="opt-row" id="optVizMode" data-setting="vizMode">
+        <button class="opt-btn" data-val="always">Always show</button>
+        <button class="opt-btn" data-val="ondemand">Show on request</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="setting-group">
+    <h3>Your Progress</h3>
+    <button class="opt-btn" id="btnResetProgress" style="width:100%;">Reset all progress</button>
+  </div>
+</div>
+
+<script>
+/* ═══════════════════════ UTILITIES ═══════════════════════ */
+function rand(min,max){ return Math.floor(Math.random()*(max-min+1))+min; }
+function choice(arr){ return arr[rand(0,arr.length-1)]; }
+function shuffle(arr){ let a=arr.slice(); for(let i=a.length-1;i>0;i--){ let j=rand(0,i); [a[i],a[j]]=[a[j],a[i]]; } return a; }
+function gcd(a,b){ a=Math.abs(a); b=Math.abs(b); while(b){ [a,b]=[b,a%b]; } return a||1; }
+function lcm(a,b){ return Math.abs(a*b)/gcd(a,b); }
+function simplify(n,d){ let g=gcd(n,d); return [n/g, d/g]; }
+function fmtFrac(n,d){ if(d<0){n=-n;d=-d;} if(d===1) return String(n); return `${n}/${d}`; }
+function formatDec(x){ return (Math.round(x*100)/100).toString(); }
+function factorsOf(n){ let f=[]; for(let i=1;i<=n;i++) if(n%i===0) f.push(i); return f; }
+function multiplesOf(n,count){ let m=[]; for(let i=1;i<=count;i++) m.push(n*i); return m; }
+
+function buildChoicesFromPool(correct, pool){
+  let set=[String(correct)];
+  for(const p of pool){ const s=String(p); if(!set.includes(s)) set.push(s); if(set.length>=4) break; }
+  let guard=0;
+  while(set.length<4 && guard<40){
+    guard++;
+    let num=parseFloat(correct);
+    if(!isNaN(num) && String(num)===correct){
+      let delta=(rand(1,4))*(Math.random()<0.5?-1:1);
+      let val=Math.round((num+delta)*100)/100;
+      if(val>=0){ let s=String(val); if(!set.includes(s)) set.push(s); }
+    } else break;
+  }
+  return shuffle(set);
+}
+
+/* ═══════════════════════ VISUAL RENDERERS ═══════════════════════ */
+function renderArray(rows,cols){
+  const total=rows*cols;
+  return `<div class="viz-label">${rows} rows of ${cols}</div>
+    <div class="viz-array" style="grid-template-columns:repeat(${cols},1fr);max-width:${Math.min(cols*26,280)}px;">
+    ${'<span class="viz-dot"></span>'.repeat(total)}</div>`;
+}
+function renderAreaModel(v){
+  const colsParts = v.aT>0 ? [v.aT,v.aO] : [v.aO];
+  const rowsParts = v.bT>0 ? [v.bT,v.bO] : [v.bO];
+  let html = `<table class="viz-areamodel"><tr><td></td>${colsParts.map(c=>`<td class="am-head">${c}</td>`).join('')}</tr>`;
+  rowsParts.forEach(r=>{
+    html += `<tr><td class="am-head">${r}</td>${colsParts.map(c=>`<td class="am-cell">${r*c}</td>`).join('')}</tr>`;
+  });
+  html += `</table>`;
+  return html;
+}
+function renderFractionBarSingle(num,den,times){
+  const bar = `<div class="viz-fracbar">${Array.from({length:den},(_,i)=>`<span class="${i<num?'filled':''}"></span>`).join('')}</div>`;
+  return times ? `<div class="viz-label">${num}/${den}, then × ${times}</div>${bar}` : bar;
+}
+function renderFractionBarDouble(n1,d1,n2,d2){
+  return `<div class="viz-label">${n1}/${d1}</div>${renderFractionBarSingle(n1,d1)}<div class="viz-label">${n2}/${d2}</div>${renderFractionBarSingle(n2,d2)}`;
+}
+function renderBlocks(a,b){
+  const cap=v=>Math.min(v,24);
+  const rowA = '<span class="viz-block" style="background:var(--sage2)"></span>'.repeat(cap(a)) + (a>24?'<span class="viz-more">+more</span>':'');
+  const rowB = '<span class="viz-block" style="background:var(--gold2)"></span>'.repeat(cap(b)) + (b>24?'<span class="viz-more">+more</span>':'');
+  return `<div class="viz-label">${a}</div><div class="viz-blockrow">${rowA}</div><div class="viz-label">${b}</div><div class="viz-blockrow">${rowB}</div>`;
+}
+function renderPercentGrid(pct){
+  const filled=Math.max(0,Math.min(100,Math.round(pct)));
+  return `<div class="viz-pctgrid">${Array.from({length:100},(_,i)=>`<span class="${i<filled?'on':''}"></span>`).join('')}</div><div class="viz-label">${pct}% shaded</div>`;
+}
+function renderNumberLine(min,max,opts){
+  const width=24;
+  const ticks=[]; for(let i=min;i<=max;i++) ticks.push(i);
+  const pointsArr = opts.points || (opts.jumpFrom!==undefined ? [opts.jumpFrom,opts.jumpTo] : []);
+  const tickHtml = ticks.map(v=>{
+    const isPoint = pointsArr.includes(v);
+    const isZero = v===0;
+    return `<div class="nl-tick${isZero?' nl-zero':''}${isPoint?' nl-point':''}" style="width:${width}px">
+      <div class="nl-mark"></div><div class="nl-num">${v}</div>${isPoint?'<div class="nl-dot"></div>':''}
+    </div>`;
+  }).join('');
+  let arrowHtml='';
+  if(opts.jumpFrom!==undefined && opts.jumpTo!==undefined){
+    const idxFrom=opts.jumpFrom-min, idxTo=opts.jumpTo-min;
+    const left=Math.min(idxFrom,idxTo)*width+width/2;
+    const w=Math.max(Math.abs(idxTo-idxFrom)*width,2);
+    arrowHtml=`<div class="nl-arrow" style="left:${left}px;width:${w}px;"></div>`;
+  }
+  return `<div class="viz-numberline-wrap"><div class="viz-numberline" style="width:${ticks.length*width}px">${tickHtml}${arrowHtml}</div></div>`;
+}
+function renderShape(kind,v){
+  if(kind==='rect'){
+    const maxDim=Math.max(v.l,v.w);
+    const scale=Math.min(110/maxDim,14);
+    const W=Math.max(v.l*scale,34), H=Math.max(v.w*scale,34);
+    const x=(220-W)/2, y=30;
+    return `<svg width="220" height="${y+H+34}" viewBox="0 0 220 ${y+H+34}">
+      <rect x="${x}" y="${y}" width="${W}" height="${H}" fill="var(--sky3)" stroke="var(--ink)" stroke-width="3" rx="4"/>
+      <text x="110" y="${y+H+22}" text-anchor="middle" font-size="13" font-weight="800" fill="#3C2C14">length = ${v.l}</text>
+      <text x="${x-10}" y="${y+H/2}" text-anchor="middle" font-size="13" font-weight="800" fill="#3C2C14" transform="rotate(-90 ${x-10} ${y+H/2})">width = ${v.w}</text>
+    </svg>`;
+  }
+  if(kind==='tri'){
+    const maxDim=Math.max(v.b,v.h);
+    const scale=Math.min(120/maxDim,14);
+    const W=Math.max(v.b*scale,34), H=Math.max(v.h*scale,34);
+    const x0=45, y0=30+H;
+    return `<svg width="220" height="${y0+34}" viewBox="0 0 220 ${y0+34}">
+      <polygon points="${x0},${y0} ${x0+W},${y0} ${x0},${y0-H}" fill="var(--gold3)" stroke="var(--ink)" stroke-width="3"/>
+      <text x="${x0+W/2}" y="${y0+22}" text-anchor="middle" font-size="13" font-weight="800" fill="#3C2C14">base = ${v.b}</text>
+      <text x="${x0-10}" y="${y0-H/2}" text-anchor="middle" font-size="13" font-weight="800" fill="#3C2C14" transform="rotate(-90 ${x0-10} ${y0-H/2})">height = ${v.h}</text>
+    </svg>`;
+  }
+  const fx=40, fy=60, bw=90, bh=68, ox=26, oy=-26;
+  return `<svg width="220" height="180" viewBox="0 0 220 180">
+    <polygon points="${fx},${fy} ${fx+bw},${fy} ${fx+bw+ox},${fy+oy} ${fx+ox},${fy+oy}" fill="var(--sage3)" stroke="var(--ink)" stroke-width="2.5"/>
+    <polygon points="${fx+bw},${fy} ${fx+bw},${fy+bh} ${fx+bw+ox},${fy+bh+oy} ${fx+bw+ox},${fy+oy}" fill="var(--gold3)" stroke="var(--ink)" stroke-width="2.5"/>
+    <rect x="${fx}" y="${fy}" width="${bw}" height="${bh}" fill="var(--sky3)" stroke="var(--ink)" stroke-width="2.5"/>
+    <text x="${fx+bw/2}" y="${fy+bh+22}" text-anchor="middle" font-size="13" font-weight="800" fill="#3C2C14">length = ${v.l}</text>
+    <text x="${fx-8}" y="${fy+bh/2}" text-anchor="middle" font-size="13" font-weight="800" fill="#3C2C14" transform="rotate(-90 ${fx-8} ${fy+bh/2})">height = ${v.h}</text>
+    <text x="${fx+bw+ox/2+10}" y="${fy+oy/2+4}" text-anchor="middle" font-size="13" font-weight="800" fill="#3C2C14">width = ${v.w}</text>
+  </svg>`;
+}
+function renderChips(nums,opts){
+  const sorted=[...nums].sort((a,b)=>a-b);
+  const mid=Math.floor((sorted.length-1)/2), mid2=Math.ceil((sorted.length-1)/2);
+  return `<div class="viz-chiprow">${sorted.map((v,i)=>`<span class="viz-chip${opts&&opts.highlightMedian&&(i===mid||i===mid2)?' viz-chip-hl':''}">${v}</span>`).join('')}</div>`;
+}
+function renderFactorLists(a,b,mode,target){
+  if(mode==='gcf'){
+    const listA=factorsOf(a), listB=factorsOf(b);
+    const common=listA.filter(x=>listB.includes(x));
+    const row=(list)=>list.map(v=>`<span class="viz-chip${v===target?' viz-chip-hl':(common.includes(v)?' viz-chip-common':'')}">${v}</span>`).join('');
+    return `<div class="viz-label">Factors of ${a}</div><div class="viz-chiprow">${row(listA)}</div><div class="viz-label">Factors of ${b}</div><div class="viz-chiprow">${row(listB)}</div>`;
+  }
+  const countA=Math.ceil(target/a)+1, countB=Math.ceil(target/b)+1;
+  const listA=multiplesOf(a,countA), listB=multiplesOf(b,countB);
+  const row=(list)=>list.map(v=>`<span class="viz-chip${v===target?' viz-chip-hl':''}">${v}</span>`).join('');
+  return `<div class="viz-label">Multiples of ${a}</div><div class="viz-chiprow">${row(listA)}</div><div class="viz-label">Multiples of ${b}</div><div class="viz-chiprow">${row(listB)}</div>`;
+}
+function renderVisualHTML(v){
+  if(!v) return '';
+  switch(v.type){
+    case 'array': return renderArray(v.rows,v.cols);
+    case 'areamodel': return renderAreaModel(v);
+    case 'fractionbar': return renderFractionBarSingle(v.num,v.den,v.times);
+    case 'fractionbar2': return renderFractionBarDouble(v.n1,v.d1,v.n2,v.d2);
+    case 'blocks': return renderBlocks(v.a,v.b);
+    case 'percentgrid': return renderPercentGrid(v.pct);
+    case 'numberline': return renderNumberLine(v.min,v.max,v);
+    case 'shape': return renderShape(v.kind,v);
+    case 'chips': return renderChips(v.nums,{highlightMedian:v.highlightMedian});
+    case 'factorlists': return renderFactorLists(v.a,v.b,v.mode,v.target);
+    default: return '';
+  }
+}
+
+/* ═══════════════════════ PROBLEM GENERATORS ═══════════════════════ */
+function genMultiplication(level){
+  const maxF = level===1?5:level===2?9:12;
+  const minF = level===3?4:1;
+  const a=rand(minF,maxF), b=rand(1,maxF);
+  const correct=a*b;
+  const pool=[(a-1)*b, a*(b-1>0?b-1:b+1), correct+a, correct-b, correct+b, a+b].filter(v=>v>=0 && v!==correct);
+  return {
+    question:`${a} × ${b} = ?`,
+    answer:String(correct),
+    choices:buildChoicesFromPool(correct,pool),
+    hints:[`Try skip counting by ${a}, ${b} times: ${a}, ${a*2}, ${a*3}...`, `Think of it as an array: ${a} rows of ${b} dots.`],
+    explain:`${a} × ${b} = ${correct}. That's ${a} groups of ${b} (or ${b} groups of ${a}).`,
+    visual:{type:'array', rows:a, cols:b}
+  };
+}
+function genDivision(level){
+  const divisors = level===1?[2,5,10]:level===2?[3,4,6,10]:[7,8,9,12];
+  const b=choice(divisors);
+  const q=level===1?rand(1,10):rand(2,12);
+  const a=b*q, correct=q;
+  const pool=[q+1,Math.max(q-1,0),b,a].filter(v=>v>=0 && v!==correct);
+  return {
+    question:`${a} ÷ ${b} = ?`,
+    answer:String(correct),
+    choices:buildChoicesFromPool(correct,pool),
+    hints:[`Think: ${b} × ? = ${a}`, `Try sharing ${a} into ${b} equal groups.`],
+    explain:`${a} ÷ ${b} = ${correct}, because ${b} × ${correct} = ${a}.`,
+    visual:{type:'array', rows:b, cols:q}
+  };
+}
+function genMultiDigitMult(level){
+  let a,b;
+  if(level===1){ a=rand(11,99); b=rand(2,9); }
+  else if(level===2){ a=rand(11,99); b=choice([10,20,30,40,50,60,70,80,90]); }
+  else { a=rand(11,99); b=rand(11,99); }
+  const correct=a*b;
+  const pool=[correct+a, correct-a, correct+b, correct-b, a+b].filter(v=>v>0 && v!==correct);
+  const aT=Math.floor(a/10)*10, aO=a%10, bT=Math.floor(b/10)*10, bO=b%10;
+  return {
+    question:`${a} × ${b} = ?`,
+    answer:String(correct),
+    choices:buildChoicesFromPool(correct,pool),
+    hints:[`Break ${a} apart: ${aT>0?aT+' + '+aO:aO}. Multiply each part by ${b}, then add.`, `Try the area model picture below.`],
+    explain:`${a} × ${b} = ${correct}.`,
+    visual:{type:'areamodel', aT,aO,bT,bO}
+  };
+}
+function genMultiDigitDiv(level){
+  const b = level===1?rand(2,9): rand(2,12);
+  const q = level===1?rand(10,20): level===2?rand(20,80): rand(15,60);
+  const r = level===3? rand(1,b-1):0;
+  const a = b*q+r;
+  if(r>0){
+    const correct=`${q} R${r}`;
+    const altR = r===b-1 ? Math.max(r-1,0) : r+1;
+    const pool=[`${q+1} R${r}`, `${q} R${altR}`, String(q)];
+    return {
+      question:`${a} ÷ ${b} = ?`, answer:correct, choices:buildChoicesFromPool(correct,pool),
+      hints:[`How many times does ${b} fit into ${a}?`, `${b} × ${q} = ${b*q}. What's left over?`],
+      explain:`${b} × ${q} = ${b*q}, with ${r} left over. So ${a} ÷ ${b} = ${q} R${r}.`, visual:null
+    };
+  }
+  const correct=String(q);
+  const pool=[String(q+1), String(Math.max(q-1,0)), String(q+b), String(b)].filter(v=>v!==correct);
+  return {
+    question:`${a} ÷ ${b} = ?`, answer:correct, choices:buildChoicesFromPool(correct,pool),
+    hints:[`How many times does ${b} fit into ${a}?`, `${b} × ${q} = ${a}. No leftovers!`],
+    explain:`${b} × ${q} = ${a}, so ${a} ÷ ${b} = ${q}.`, visual:null
+  };
+}
+function genFractions(level){
+  if(level===1){
+    const d=choice([2,3,4,5,6]), n=rand(1,d-1), w=rand(2,6);
+    const [sn,sd]=simplify(n*w,d);
+    const correct=fmtFrac(sn,sd);
+    const pool=[fmtFrac(n+w,d), fmtFrac(n,d*w), fmtFrac(sn+1,sd), fmtFrac(n*w,d)];
+    return {
+      question:`${n}/${d} × ${w} = ?`, answer:correct, choices:buildChoicesFromPool(correct,pool),
+      hints:[`Multiply the numerator by ${w}: ${n} × ${w} = ${n*w}.`, `${n*w}/${d}, then simplify if you can.`],
+      explain:`${n}/${d} × ${w} = ${n*w}/${d} = ${correct}.`,
+      visual:{type:'fractionbar', num:n, den:d, times:w}
+    };
+  }
+  if(level===2){
+    const d1=choice([2,3,4,5]), n1=rand(1,d1-1), d2=choice([2,3,4,5]), n2=rand(1,d2-1);
+    const [sn,sd]=simplify(n1*n2,d1*d2);
+    const correct=fmtFrac(sn,sd);
+    const pool=[fmtFrac(n1+n2,d1+d2), fmtFrac(n1*d2,Math.max(d1*n2,1)), fmtFrac(sn,sd+1), fmtFrac(n1*n2,d1*d2)];
+    return {
+      question:`${n1}/${d1} × ${n2}/${d2} = ?`, answer:correct, choices:buildChoicesFromPool(correct,pool),
+      hints:[`Multiply the numerators: ${n1} × ${n2} = ${n1*n2}.`, `Multiply the denominators: ${d1} × ${d2} = ${d1*d2}. Then simplify.`],
+      explain:`${n1}/${d1} × ${n2}/${d2} = ${n1*n2}/${d1*d2} = ${correct}.`,
+      visual:{type:'fractionbar2', n1,d1,n2,d2}
+    };
+  }
+  const d1=choice([2,3,4,5]), n1=rand(1,d1-1), d2=choice([2,3,4,5]), n2=rand(1,d2-1);
+  const [sn,sd]=simplify(n1*d2, d1*n2);
+  const correct=fmtFrac(sn,sd);
+  const pool=[fmtFrac(n1*n2,d1*d2), fmtFrac(n1,d1), fmtFrac(Math.max(d1*n2,1),Math.max(n1*d2,1)), fmtFrac(sn,sd+1)];
+  return {
+    question:`${n1}/${d1} ÷ ${n2}/${d2} = ?`, answer:correct, choices:buildChoicesFromPool(correct,pool),
+    hints:[`Keep, Change, Flip: ${n1}/${d1} × ${d2}/${n2}.`, `Multiply straight across, then simplify.`],
+    explain:`${n1}/${d1} ÷ ${n2}/${d2} = ${n1}/${d1} × ${d2}/${n2} = ${correct}.`,
+    visual:{type:'fractionbar2', n1,d1,n2,d2}
+  };
+}
+function genDecimals(level){
+  if(level===1){
+    let a=rand(10,999)/100, b=rand(10,999)/100;
+    const op=choice(['+','-']);
+    if(op==='-' && b>a) [a,b]=[b,a];
+    const correct = formatDec(op==='+'? a+b : a-b);
+    const pool=[formatDec(a+b+0.1), formatDec(Math.abs(a-b)+0.1), formatDec((op==='+'?a-b:a+b))].filter(v=>v!==correct);
+    return {
+      question:`${a.toFixed(2)} ${op} ${b.toFixed(2)} = ?`, answer:correct, choices:buildChoicesFromPool(correct,pool),
+      hints:[`Line up the decimal points before you add or subtract.`, `${op==='+'?'Add':'Subtract'} like whole numbers, then place the decimal.`],
+      explain:`${a.toFixed(2)} ${op} ${b.toFixed(2)} = ${correct}.`, visual:null
+    };
+  }
+  if(level===2){
+    const a=rand(11,99)/10, w=rand(2,9);
+    const correct=formatDec(a*w);
+    const pool=[formatDec(a*w+1), formatDec(a*(w-1)), formatDec(a+w), formatDec(a*w*10)].filter(v=>v!==correct);
+    return {
+      question:`${a.toFixed(1)} × ${w} = ?`, answer:correct, choices:buildChoicesFromPool(correct,pool),
+      hints:[`Multiply as if there's no decimal point: ${Math.round(a*10)} × ${w}.`, `Then move the decimal point back one spot.`],
+      explain:`${a.toFixed(1)} × ${w} = ${correct}.`, visual:null
+    };
+  }
+  const a=rand(11,99)/10, b=rand(11,99)/10, op=choice(['×','÷']);
+  const correct = formatDec(op==='×'? a*b : a/b);
+  const pool=[formatDec(a+b), formatDec(op==='×'? a*b*10 : a/b*10), formatDec(op==='×'? a*(b-0.1): a/(b+0.1))].filter(v=>v!==correct);
+  return {
+    question:`${a.toFixed(1)} ${op} ${b.toFixed(1)} ≈ ?`, answer:correct, choices:buildChoicesFromPool(correct,pool),
+    hints:[`Estimate first: about ${Math.round(a)} ${op} ${Math.round(b)}.`, `Then work out the precise decimal answer.`],
+    explain:`${a.toFixed(1)} ${op} ${b.toFixed(1)} ≈ ${correct}.`, visual:null
+  };
+}
+function genRatios(level){
+  if(level===1){
+    const g=rand(2,4);
+    let a=g*rand(1,4), b=g*rand(1,4);
+    while(a===b) b=g*rand(1,4);
+    const [sa,sb]=simplify(a,b);
+    const correct=`${sa}:${sb}`;
+    const pool=[`${a}:${b}`, `${sb}:${sa}`, `${sa+1}:${sb}`];
+    return {
+      question:`Write this ratio in simplest form: ${a} : ${b}`, answer:correct, choices:buildChoicesFromPool(correct,pool),
+      hints:[`Find a number that divides both ${a} and ${b} evenly.`, `${a}÷${gcd(a,b)} : ${b}÷${gcd(a,b)}`],
+      explain:`${a}:${b} simplifies to ${correct}.`, visual:{type:'blocks', a, b}
+    };
+  }
+  if(level===2){
+    const a=rand(2,9), b=rand(2,9), m=rand(2,6);
+    const c=a*m, dCorrect=b*m;
+    const correct=String(dCorrect);
+    const pool=[String(b*m+1), String(a*m), String(b+m), String(b*(m+1))].filter(v=>v!==correct);
+    return {
+      question:`${a} : ${b}  =  ${c} : ?`, answer:correct, choices:buildChoicesFromPool(correct,pool),
+      hints:[`What did ${a} get multiplied by to make ${c}?`, `Multiply ${b} by that same number.`],
+      explain:`${a}×${m}=${c} and ${b}×${m}=${dCorrect}, so the missing number is ${dCorrect}.`,
+      visual:{type:'blocks', a:c, b:dCorrect}
+    };
+  }
+  const groups=choice([2,3,4,6]);
+  const total=groups*rand(2,12);
+  const rate=total/groups;
+  const correct=String(rate);
+  const pool=[String(rate+1), String(total), String(groups), String(rate*2)].filter(v=>v!==correct);
+  return {
+    question:`${total} cookies shared equally among ${groups} friends. How many cookies per friend?`, answer:correct, choices:buildChoicesFromPool(correct,pool),
+    hints:[`Divide the total by the number of groups.`, `${total} ÷ ${groups} = ?`],
+    explain:`${total} ÷ ${groups} = ${rate} cookies per friend.`, visual:null
+  };
+}
+function genPercent(level){
+  if(level<3){
+    const pct = level===1?choice([10,25,50]):choice([5,15,20,30,40,60,75,90]);
+    const base = choice([20,40,60,80,100,120,160,200]);
+    const correct = String(Math.round(base*pct/100));
+    const pool=[String(Math.round(base*pct/100)+Math.round(pct/10||1)), String(base-Math.round(base*pct/100)), String(Math.round(base*pct/100)*2), String(pct)].filter(v=>v!==correct);
+    return {
+      question:`${pct}% of ${base} = ?`, answer:correct, choices:buildChoicesFromPool(correct,pool),
+      hints:[`10% of ${base} is ${base/10}. Use that to help.`, `${pct}% means ${pct} out of every 100.`],
+      explain:`${pct}% of ${base} = ${correct}.`, visual:{type:'percentgrid', pct}
+    };
+  }
+  const base=choice([20,25,40,50]), part=rand(1,base);
+  const correct=String(Math.round(part/base*100));
+  const pool=[String(Number(correct)+10), String(Number(correct)-10), String(part), String(base)].filter(v=>v!==correct);
+  return {
+    question:`${part} is what percent of ${base}?`, answer:correct+'%', choices:buildChoicesFromPool(correct,pool).map(c=>c+'%'),
+    hints:[`Divide the part by the whole: ${part} ÷ ${base}.`, `Turn that decimal into a percent by ×100.`],
+    explain:`${part} ÷ ${base} = ${(part/base).toFixed(2)} = ${correct}%.`, visual:null
+  };
+}
+function genGCFLCM(level){
+  if(level===1){
+    const a=rand(4,24), b=rand(4,24);
+    const correct=gcd(a,b);
+    const pool=[lcm(a,b), a, b, correct+1].filter(v=>v>0 && v!==correct);
+    return {
+      question:`Find the GCF (greatest common factor) of ${a} and ${b}.`, answer:String(correct), choices:buildChoicesFromPool(correct,pool),
+      hints:[`List the factors of ${a} and the factors of ${b}.`, `Find the biggest number that appears in both lists.`],
+      explain:`The greatest common factor of ${a} and ${b} is ${correct}.`,
+      visual:{type:'factorlists', a, b, mode:'gcf', target:correct}
+    };
+  }
+  if(level===2){
+    const a=rand(2,12), b=rand(2,12);
+    const correct=lcm(a,b);
+    const pool=[gcd(a,b), a*b, correct+a, Math.max(correct-b,1)].filter(v=>v>0 && v!==correct);
+    return {
+      question:`Find the LCM (least common multiple) of ${a} and ${b}.`, answer:String(correct), choices:buildChoicesFromPool(correct,pool),
+      hints:[`List multiples of ${a}: ${a}, ${a*2}, ${a*3}...`, `List multiples of ${b} too. Find the smallest match.`],
+      explain:`The least common multiple of ${a} and ${b} is ${correct}.`,
+      visual:{type:'factorlists', a, b, mode:'lcm', target:correct}
+    };
+  }
+  const a=choice([4,6,8]), b=choice([6,9,12]);
+  const correct=lcm(a,b);
+  const pool=[a*b, gcd(a,b), correct+a, Math.max(correct-b,1)].filter(v=>v>0 && v!==correct);
+  return {
+    question:`Two blinking lights: one blinks every ${a} seconds, the other every ${b} seconds. They just blinked together. In how many seconds will they blink together again?`, answer:String(correct), choices:buildChoicesFromPool(correct,pool),
+    hints:[`This is asking for the LCM of ${a} and ${b}.`, `List multiples of both and find the first match.`],
+    explain:`The LCM of ${a} and ${b} is ${correct} seconds.`,
+    visual:{type:'factorlists', a, b, mode:'lcm', target:correct}
+  };
+}
+function genIntegers(level){
+  if(level===1){
+    let a=rand(-20,20), b=rand(-20,20);
+    while(a===b) b=rand(-20,20);
+    const correct = a>b?'>':a<b?'<':'=';
+    return {
+      question:`${a} ___ ${b}`, answer:correct, choices:['>','<','='],
+      hints:[`Picture a number line — numbers to the right are greater.`],
+      explain:`${a} ${correct} ${b}.`,
+      visual:{type:'numberline', min:Math.min(a,b)-3, max:Math.max(a,b)+3, points:[a,b]}
+    };
+  }
+  if(level===2){
+    const a=rand(-15,15), b=rand(-15,15), op=choice(['+','-']);
+    const correct=op==='+'?a+b:a-b;
+    const pool=[correct+2,correct-2,Math.abs(correct),-correct].filter(v=>v!==correct);
+    const bDisp = b<0?`(${b})`:b;
+    return {
+      question:`${a} ${op} ${bDisp} = ?`, answer:String(correct), choices:buildChoicesFromPool(correct,pool),
+      hints:[`Picture a number line. Start at ${a}.`, op==='+'?`Move right for a positive number, left for a negative number.`:`Subtracting is like moving left.`],
+      explain:`${a} ${op} ${b} = ${correct}.`,
+      visual:{type:'numberline', min:Math.min(a,correct,0)-2, max:Math.max(a,correct,0)+2, jumpFrom:a, jumpTo:correct}
+    };
+  }
+  const a=rand(-25,25)||3;
+  const correct=Math.abs(a);
+  const pool=[a, -Math.abs(a), correct+1, Math.max(correct-1,0)].filter(v=>v!==correct);
+  return {
+    question:`|${a}| = ?`, answer:String(correct), choices:buildChoicesFromPool(correct,pool),
+    hints:[`Absolute value is the distance from 0 — always positive (or zero).`],
+    explain:`|${a}| = ${correct}, the distance from 0 on the number line.`,
+    visual:{type:'numberline', min:-Math.abs(a)-2, max:Math.abs(a)+2, points:[a]}
+  };
+}
+function genExponents(level){
+  if(level===1){
+    const base=rand(2,5), exp=rand(2,3);
+    const correct=Math.pow(base,exp);
+    const pool=[base*exp, correct+base, Math.pow(base,exp+1), Math.max(correct-1,0)].filter(v=>v!==correct);
+    return {
+      question:`${base}<sup>${exp}</sup> = ?`, answer:String(correct), choices:buildChoicesFromPool(correct,pool),
+      hints:[`${base}<sup>${exp}</sup> means ${Array(exp).fill(base).join(' × ')}.`],
+      explain:`${base}<sup>${exp}</sup> = ${Array(exp).fill(base).join(' × ')} = ${correct}.`, visual:null
+    };
+  }
+  if(level===2){
+    const base=rand(2,5), exp=2, extra=rand(1,10), op=choice(['+','-']);
+    const sq=Math.pow(base,exp);
+    const correct = op==='+'? sq+extra : sq-extra;
+    const pool=[Math.pow(base+extra,exp), correct+2, correct-2, sq].filter(v=>v!==correct);
+    return {
+      question:`${base}<sup>${exp}</sup> ${op} ${extra} = ?`, answer:String(correct), choices:buildChoicesFromPool(correct,pool),
+      hints:[`Exponents first: ${base}<sup>${exp}</sup> = ${sq}.`, `Then ${op==='+'?'add':'subtract'} ${extra}.`],
+      explain:`${base}<sup>${exp}</sup> = ${sq}, then ${op} ${extra} = ${correct}.`, visual:null
+    };
+  }
+  const a=rand(1,9), b=rand(1,9), c=rand(2,5), d=rand(1,10);
+  const useParen=Math.random()<0.5;
+  const correct = useParen ? (a+b)*c - d : a + b*c - d;
+  const question = useParen ? `(${a} + ${b}) × ${c} − ${d} = ?` : `${a} + ${b} × ${c} − ${d} = ?`;
+  const pool=[correct+c, correct-c, useParen?a+b*c:(a+b)*c].filter(v=>v!==correct);
+  return {
+    question, answer:String(correct), choices:buildChoicesFromPool(correct,pool),
+    hints:[`Remember the order: Parentheses, Exponents, Multiply/Divide, then Add/Subtract.`, useParen?`Do (${a}+${b}) first.`:`Do ${b} × ${c} first.`],
+    explain:`Following order of operations, the answer is ${correct}.`, visual:null
+  };
+}
+function genExpressions(level){
+  if(level===1){
+    const x=rand(1,10), a=rand(2,9), b=rand(1,10);
+    const correct=a*x+b;
+    const pool=[a*x-b, a*(x+b), a+x+b, correct+2].filter(v=>v!==correct);
+    return {
+      question:`Evaluate ${a}x + ${b} when x = ${x}.`, answer:String(correct), choices:buildChoicesFromPool(correct,pool),
+      hints:[`Substitute ${x} in for x: ${a}(${x}) + ${b}.`, `${a} × ${x} = ${a*x}, then add ${b}.`],
+      explain:`${a}(${x}) + ${b} = ${a*x} + ${b} = ${correct}.`, visual:null
+    };
+  }
+  if(level===2){
+    const bb=rand(1,15), xx=rand(1,15), total=xx+bb;
+    const correct=xx;
+    const pool=[total, Math.max(xx-bb,0), bb, xx+bb].filter(v=>v!==correct);
+    return {
+      question:`Solve for x: x + ${bb} = ${total}`, answer:String(correct), choices:buildChoicesFromPool(correct,pool),
+      hints:[`Undo the addition: subtract ${bb} from both sides.`, `${total} − ${bb} = ?`],
+      explain:`x + ${bb} = ${total}, so x = ${total} − ${bb} = ${correct}.`, visual:null
+    };
+  }
+  const m=rand(2,9), x=rand(2,12), total=m*x;
+  const pool=[total, m, total+m, x+m].filter(v=>v!==x);
+  return {
+    question:`Solve for x: ${m}x = ${total}`, answer:String(x), choices:buildChoicesFromPool(x,pool),
+    hints:[`Undo the multiplication: divide both sides by ${m}.`, `${total} ÷ ${m} = ?`],
+    explain:`${m}x = ${total}, so x = ${total} ÷ ${m} = ${x}.`, visual:null
+  };
+}
+function genGeometry(level){
+  if(level===1){
+    const l=rand(3,15), w=rand(3,15);
+    const correct=l*w;
+    const pool=[2*(l+w), l+w, correct+l, correct-w].filter(v=>v>0 && v!==correct);
+    const choices=buildChoicesFromPool(correct,pool).map(c=>c+' sq units');
+    return {
+      question:`Find the area of a rectangle with length ${l} and width ${w}.`, answer:correct+' sq units', choices,
+      hints:[`Area of a rectangle = length × width.`, `${l} × ${w} = ?`],
+      explain:`Area = ${l} × ${w} = ${correct} square units.`, visual:{type:'shape', kind:'rect', l, w}
+    };
+  }
+  if(level===2){
+    const b=rand(2,8)*2, h=rand(3,12);
+    const correct=(b*h)/2;
+    const pool=[b*h, correct+b, correct-h, b+h].filter(v=>v>0 && v!==correct);
+    const choices=buildChoicesFromPool(correct,pool).map(c=>c+' sq units');
+    return {
+      question:`Find the area of a triangle with base ${b} and height ${h}.`, answer:correct+' sq units', choices,
+      hints:[`Area of a triangle = (base × height) ÷ 2.`, `(${b} × ${h}) ÷ 2 = ?`],
+      explain:`Area = (${b}×${h})÷2 = ${correct} square units.`, visual:{type:'shape', kind:'tri', b, h}
+    };
+  }
+  const l=rand(2,10), w=rand(2,10), h=rand(2,10);
+  const correct=l*w*h;
+  const pool=[l*w+h, 2*(l*w+l*h+w*h), correct+l, correct-w].filter(v=>v>0 && v!==correct);
+  const choices=buildChoicesFromPool(correct,pool).map(c=>c+' cu units');
+  return {
+    question:`Find the volume of a rectangular prism with length ${l}, width ${w}, and height ${h}.`, answer:correct+' cu units', choices,
+    hints:[`Volume = length × width × height.`, `${l} × ${w} × ${h} = ?`],
+    explain:`Volume = ${l}×${w}×${h} = ${correct} cubic units.`, visual:{type:'shape', kind:'box', l, w, h}
+  };
+}
+function genStats(level){
+  const n = level===1?5:6;
+  let nums = Array.from({length:n},()=>rand(1,20));
+  if(level===1){
+    const statType=choice(['range','mode']);
+    if(statType==='range'){
+      nums.sort((a,b)=>a-b);
+      const correct=nums[nums.length-1]-nums[0];
+      const pool=[correct+1,Math.max(correct-1,0),nums[nums.length-1],nums[0]].filter(v=>v!==correct);
+      return {
+        question:`Data set: ${nums.join(', ')}<br>Find the range.`, answer:String(correct), choices:buildChoicesFromPool(correct,pool),
+        hints:[`Range = biggest number − smallest number.`, `${nums[nums.length-1]} − ${nums[0]} = ?`],
+        explain:`Range = ${nums[nums.length-1]} − ${nums[0]} = ${correct}.`, visual:{type:'chips', nums}
+      };
+    }
+    const modeVal=choice(nums);
+    nums[rand(0,n-1)]=modeVal;
+    nums.sort((a,b)=>a-b);
+    const counts={}; nums.forEach(v=>counts[v]=(counts[v]||0)+1);
+    const maxCount=Math.max(...Object.values(counts));
+    const correct=Object.keys(counts).filter(k=>counts[k]===maxCount)[0];
+    const pool=[nums[0], nums[nums.length-1], Number(correct)+1].filter(v=>String(v)!==correct);
+    return {
+      question:`Data set: ${nums.join(', ')}<br>Find the mode.`, answer:String(correct), choices:buildChoicesFromPool(correct,pool),
+      hints:[`The mode is the number that shows up most often.`],
+      explain:`${correct} appears most often, so it's the mode.`, visual:{type:'chips', nums}
+    };
+  }
+  nums.sort((a,b)=>a-b);
+  if(level===2){
+    const correct = nums.length%2===1? nums[(nums.length-1)/2] : (nums[nums.length/2-1]+nums[nums.length/2])/2;
+    const pool=[nums[0], nums[nums.length-1], correct+1, correct-1].filter(v=>v!==correct);
+    return {
+      question:`Data set: ${nums.join(', ')}<br>Find the median.`, answer:String(correct), choices:buildChoicesFromPool(correct,pool),
+      hints:[`Line the numbers up in order (they already are!). Find the middle.`, nums.length%2===0?`With an even count, average the two middle numbers.`:`Cross off from both ends until one is left.`],
+      explain:`The median is ${correct}.`, visual:{type:'chips', nums, highlightMedian:true}
+    };
+  }
+  const sum=nums.reduce((s,v)=>s+v,0);
+  const correct=formatDec(sum/nums.length);
+  const pool=[formatDec(sum/(nums.length-1)), String(nums[Math.floor(nums.length/2)]), formatDec(Number(correct)+1), formatDec(Number(correct)-1)].filter(v=>v!==correct);
+  return {
+    question:`Data set: ${nums.join(', ')}<br>Find the mean (average).`, answer:correct, choices:buildChoicesFromPool(correct,pool),
+    hints:[`Add all the numbers together.`, `Then divide by how many numbers there are (${nums.length}).`],
+    explain:`Sum = ${sum}. Mean = ${sum} ÷ ${nums.length} = ${correct}.`, visual:{type:'chips', nums}
+  };
+}
+
+/* ═══════════════════════ SKILL REGISTRY ═══════════════════════ */
+const SKILLS = [
+  {id:'mult', group:'foundation', icon:'✖️', name:'Multiplication Facts', blurb:'Build speed & confidence with times tables — backed by visual arrays.', generate:genMultiplication},
+  {id:'div', group:'foundation', icon:'➗', name:'Division Facts', blurb:'The flip side of multiplication: sharing into equal groups.', generate:genDivision},
+  {id:'multidigit-mult', group:'grade6', icon:'🔢', name:'Multi-Digit Multiplication', blurb:'Break big numbers into friendly chunks with the area model.', generate:genMultiDigitMult},
+  {id:'multidigit-div', group:'grade6', icon:'📦', name:'Multi-Digit Division', blurb:'Long division, one careful step at a time.', generate:genMultiDigitDiv},
+  {id:'fractions', group:'grade6', icon:'🍕', name:'Multiplying & Dividing Fractions', blurb:'Fraction bars make the "why" visible.', generate:genFractions},
+  {id:'decimals', group:'grade6', icon:'🔟', name:'Decimal Operations', blurb:'Add, subtract, multiply & divide decimals with confidence.', generate:genDecimals},
+  {id:'ratios', group:'grade6', icon:'⚖️', name:'Ratios & Rates', blurb:'Compare quantities and find equivalent ratios.', generate:genRatios},
+  {id:'percent', group:'grade6', icon:'💯', name:'Percentages', blurb:'Percent grids make "part of 100" click.', generate:genPercent},
+  {id:'gcflcm', group:'grade6', icon:'🧩', name:'GCF & LCM', blurb:'Common factors & multiples — a multiplication workout in disguise.', generate:genGCFLCM},
+  {id:'integers', group:'grade6', icon:'🌡️', name:'Integers & Absolute Value', blurb:'Navigate positive & negative numbers on a number line.', generate:genIntegers},
+  {id:'exponents', group:'grade6', icon:'⚡', name:'Exponents & Order of Operations', blurb:'PEMDAS, one careful step at a time.', generate:genExponents},
+  {id:'expressions', group:'grade6', icon:'🔤', name:'Expressions & Equations', blurb:'Evaluate expressions and solve one-step equations.', generate:genExpressions},
+  {id:'geometry', group:'grade6', icon:'📐', name:'Area, Surface Area & Volume', blurb:'Measure flat shapes and 3D boxes.', generate:genGeometry},
+  {id:'stats', group:'grade6', icon:'📊', name:'Mean, Median, Mode & Range', blurb:'Make sense of a set of numbers.', generate:genStats},
+];
+
+/* ═══════════════════════ SETTINGS & PROGRESS ═══════════════════════ */
+const DEFAULT_SETTINGS = {
+  sessionLength:10, breakEvery:5, timerOn:false,
+  reduceMotion:false, calmMode:false, soundOn:false,
+  fontSize:1, dyslexiaFont:false, vizMode:'always'
+};
+let settings = loadSettings();
+let progress = loadProgress();
+
+function loadSettings(){
+  try{
+    const raw=localStorage.getItem('mathLabSettings');
+    if(raw) return Object.assign({}, DEFAULT_SETTINGS, JSON.parse(raw));
+  }catch(e){}
+  if(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches){
+    return Object.assign({}, DEFAULT_SETTINGS, {reduceMotion:true});
+  }
+  return Object.assign({}, DEFAULT_SETTINGS);
+}
+function saveSettings(){ try{ localStorage.setItem('mathLabSettings', JSON.stringify(settings)); }catch(e){} applySettings(); }
+function loadProgress(){
+  try{ const raw=localStorage.getItem('mathLabProgress'); if(raw) return JSON.parse(raw); }catch(e){}
+  return {};
+}
+function saveProgress(){ try{ localStorage.setItem('mathLabProgress', JSON.stringify(progress)); }catch(e){} }
+function getSkillProgress(id){
+  if(!progress[id]) progress[id] = {level:1, correctTotal:0, streak:0};
+  return progress[id];
+}
+function masteryLabel(p){
+  if(p.correctTotal===0) return {text:'Not started', cls:'m1'};
+  if(p.correctTotal<8) return {text:'Getting started', cls:'m1'};
+  if(p.correctTotal<20) return {text:'Building', cls:'m2'};
+  if(p.correctTotal<40) return {text:'Confident', cls:'m3'};
+  return {text:'Mastered ⭐', cls:'m4'};
+}
+
+function applySettings(){
+  document.documentElement.classList.toggle('reduce-motion', settings.reduceMotion);
+  document.documentElement.classList.toggle('calm', settings.calmMode);
+  document.body.classList.toggle('dyslexia-font', settings.dyslexiaFont);
+  document.documentElement.style.setProperty('--fs-scale', settings.fontSize);
+  document.getElementById('pracTimer').style.display = settings.timerOn ? 'inline' : 'none';
+
+  document.querySelectorAll('#optSessionLength .opt-btn').forEach(b=>b.classList.toggle('active', Number(b.dataset.val)===settings.sessionLength));
+  document.querySelectorAll('#optBreakEvery .opt-btn').forEach(b=>b.classList.toggle('active', Number(b.dataset.val)===settings.breakEvery));
+  document.querySelectorAll('#optFontSize .opt-btn').forEach(b=>b.classList.toggle('active', Number(b.dataset.val)===settings.fontSize));
+  document.querySelectorAll('#optVizMode .opt-btn').forEach(b=>b.classList.toggle('active', b.dataset.val===settings.vizMode));
+  document.getElementById('toggleTimer').classList.toggle('on', settings.timerOn);
+  document.getElementById('toggleMotion').classList.toggle('on', settings.reduceMotion);
+  document.getElementById('toggleCalm').classList.toggle('on', settings.calmMode);
+  document.getElementById('toggleSound').classList.toggle('on', settings.soundOn);
+  document.getElementById('toggleDyslexia').classList.toggle('on', settings.dyslexiaFont);
+}
+
+/* ═══════════════════════ RENDER: SKILL MAP ═══════════════════════ */
+function renderSkillMap(){
+  const gridF=document.getElementById('grid-foundation');
+  const gridG=document.getElementById('grid-grade6');
+  gridF.innerHTML=''; gridG.innerHTML='';
+  SKILLS.forEach(s=>{
+    const p=getSkillProgress(s.id);
+    const m=masteryLabel(p);
+    const pct=Math.min(100, Math.round(p.correctTotal/40*100));
+    const card=document.createElement('button');
+    card.className='card skill-card';
+    card.innerHTML=`
+      <div class="skill-top">
+        <div class="skill-icon">${s.icon}</div>
+        <div class="skill-name">${s.name}</div>
+      </div>
+      <div class="skill-blurb">${s.blurb}</div>
+      <div class="skill-progress-row">
+        <span class="mastery-pill ${m.cls}">${m.text}</span>
+        <div class="mini-bar"><div class="mini-fill" style="width:${pct}%"></div></div>
+      </div>`;
+    card.addEventListener('click', ()=>startSession(s.id));
+    (s.group==='foundation'?gridF:gridG).appendChild(card);
+  });
+}
+
+/* ═══════════════════════ PRACTICE ENGINE ═══════════════════════ */
+let session = null;
+
+function startSession(skillId){
+  const skill = SKILLS.find(s=>s.id===skillId);
+  const p = getSkillProgress(skillId);
+  session = {
+    skill, level: p.level, index: 0, correctCount: 0,
+    total: settings.sessionLength || Infinity,
+    answered: 0, wrongAttempts: 0, vizShown: settings.vizMode==='always',
+    startTime: Date.now(), leveledUp:false, leveledDown:false,
+  };
+  show('s-practice');
+  if(settings.timerOn) startTimer();
+  nextProblem();
+}
+
+let timerInterval=null;
+function startTimer(){
+  clearInterval(timerInterval);
+  const el=document.getElementById('pracTimer');
+  timerInterval=setInterval(()=>{
+    if(!session) return;
+    const secs=Math.floor((Date.now()-session.startTime)/1000);
+    const m=Math.floor(secs/60), s=secs%60;
+    el.textContent=`⏱ ${m}:${String(s).padStart(2,'0')}`;
+  },1000);
+}
+function stopTimer(){ clearInterval(timerInterval); }
+
+function nextProblem(){
+  if(!session) return;
+  if(session.answered >= session.total){ endSession(); return; }
+  session.problem = session.skill.generate(session.level);
+  session.wrongAttempts = 0;
+  session.answeredThis = false;
+  renderProblem();
+}
+
+function renderProblem(){
+  const s=session;
+  document.getElementById('qSkillName').textContent = `${s.skill.icon} ${s.skill.name} · Level ${s.level}`;
+  document.getElementById('qPrompt').innerHTML = s.problem.question;
+  const totalLabel = isFinite(s.total) ? `${s.answered+1} of ${s.total}` : `${s.answered+1}`;
+  document.getElementById('progFill').style.width = isFinite(s.total) ? `${(s.answered/s.total)*100}%` : '8%';
+
+  const vizArea=document.getElementById('vizArea');
+  const vizRow=document.getElementById('vizToggleRow');
+  vizArea.innerHTML='';
+  if(s.problem.visual){
+    if(settings.vizMode==='always'){
+      vizArea.innerHTML = renderVisualHTML(s.problem.visual);
+      vizRow.style.display='none';
+    } else {
+      vizRow.style.display='block';
+      document.getElementById('btnShowViz').onclick = ()=>{ vizArea.innerHTML = renderVisualHTML(s.problem.visual); vizRow.style.display='none'; };
+    }
+  } else {
+    vizRow.style.display='none';
+  }
+
+  const choicesArea=document.getElementById('choicesArea');
+  choicesArea.innerHTML='';
+  const keys=['1','2','3','4'];
+  s.problem.choices.forEach((c,i)=>{
+    const btn=document.createElement('button');
+    btn.className='choice-btn';
+    btn.innerHTML=`<span class="choice-key">${keys[i]||i+1}</span><span>${c}</span>`;
+    btn.addEventListener('click', ()=>selectChoice(c, btn));
+    choicesArea.appendChild(btn);
+  });
+
+  const fb=document.getElementById('feedback');
+  fb.className='feedback';
+  document.getElementById('fbActions').innerHTML='';
+  document.getElementById('fbMsg').textContent='';
+  document.getElementById('fbExplain').textContent='';
+  document.title = `Math Practice Lab — Question ${totalLabel}`;
+}
+
+function selectChoice(value, btn){
+  const s=session;
+  if(!s || s.answeredThis) return;
+  const correct = value===s.problem.answer;
+  document.querySelectorAll('.choice-btn').forEach(b=>b.disabled=true);
+
+  if(correct){
+    s.answeredThis=true;
+    btn.classList.add('correct');
+    s.correctCount++;
+    s.answered++;
+    updateSkillProgress(true);
+    showFeedback(true, pickPraise(), s.problem.explain);
+    document.getElementById('progFill').style.width = isFinite(s.total) ? `${(s.answered/s.total)*100}%` : `${Math.min(90, s.answered*8)}%`;
+  } else {
+    btn.classList.add('wrong');
+    s.wrongAttempts++;
+    if(s.wrongAttempts>=2){
+      s.answeredThis=true;
+      s.answered++;
+      updateSkillProgress(false);
+      document.querySelectorAll('.choice-btn').forEach(b=>{ if(b.textContent.trim()===s.problem.answer.toString().trim()) b.classList.add('reveal'); });
+      showFeedback(false, "Let's look at this one together.", s.problem.explain, true);
+    } else {
+      document.querySelectorAll('.choice-btn').forEach(b=>{ if(b!==btn) b.disabled=false; });
+      showFeedback(false, "Not quite — want a hint?", '', false, true);
+    }
+  }
+}
+
+function pickPraise(){
+  return choice(['Nice work! 🌟','You got it! ✅','Exactly right! 💛','Great thinking! ✨','That\'s it! 🎉']);
+}
+
+function showFeedback(good, msg, explain, showNext, showHintOpt){
+  const fb=document.getElementById('feedback');
+  fb.className = 'feedback show ' + (good?'good':'oops');
+  document.getElementById('fbMsg').textContent = msg;
+  document.getElementById('fbExplain').textContent = explain || '';
+  const actions=document.getElementById('fbActions');
+  actions.innerHTML='';
+
+  if(good || showNext){
+    const nextBtn=document.createElement('button');
+    nextBtn.className='fbtn fbtn-primary';
+    nextBtn.textContent = (session.answered>=session.total) ? "See my summary" : 'Next question →';
+    nextBtn.addEventListener('click', ()=>{
+      if(session.answered % (settings.breakEvery||Infinity) === 0 && settings.breakEvery){
+        showBreather();
+      } else {
+        nextProblem();
+      }
+    });
+    actions.appendChild(nextBtn);
+  }
+  if(showHintOpt){
+    const hintBtn=document.createElement('button');
+    hintBtn.className='fbtn fbtn-secondary';
+    hintBtn.textContent='💡 Show a hint';
+    hintBtn.addEventListener('click', ()=>{
+      document.getElementById('fbExplain').textContent = session.problem.hints[Math.min(session.wrongAttempts-1, session.problem.hints.length-1)] || session.problem.hints[0];
+      if(session.problem.visual && document.getElementById('vizArea').innerHTML===''){
+        document.getElementById('vizArea').innerHTML = renderVisualHTML(session.problem.visual);
+        document.getElementById('vizToggleRow').style.display='none';
+      }
+    });
+    actions.appendChild(hintBtn);
+  }
+}
+
+function updateSkillProgress(correct){
+  const p=getSkillProgress(session.skill.id);
+  if(correct){
+    p.correctTotal++;
+    p.streak = (p.streak>=0? p.streak+1 : 1);
+    if(p.streak>=4 && p.level<3){ p.level++; p.streak=0; session.leveledUp=true; session.level=p.level; }
+  } else {
+    p.streak = (p.streak<=0? p.streak-1 : -1);
+    if(p.streak<=-3 && p.level>1){ p.level--; p.streak=0; session.leveledDown=true; session.level=p.level; }
+  }
+  saveProgress();
+}
+
+function showBreather(){
+  stopTimer();
+  show('s-breather');
+}
+document.getElementById('btnResume').addEventListener('click', ()=>{
+  show('s-practice');
+  if(settings.timerOn) startTimer();
+  nextProblem();
+});
+document.getElementById('btnEndFromBreather').addEventListener('click', endSession);
+
+function endSession(){
+  stopTimer();
+  const s=session;
+  show('s-summary');
+  document.getElementById('sumStat1').textContent = `You worked through ${s.answered} problem${s.answered===1?'':'s'} in ${s.skill.name} and got ${s.correctCount} right. 🌟`;
+  const mins=Math.round((Date.now()-s.startTime)/60000);
+  document.getElementById('sumStat2').textContent = mins>0 ? `That took about ${mins} minute${mins===1?'':'s'}.` : `Nicely paced — no need to rush.`;
+  const lvl=document.getElementById('sumLevelUp');
+  lvl.innerHTML='';
+  if(s.leveledUp) lvl.innerHTML = `<div class="summary-levelup">🎉 You leveled up to Level ${s.level}!</div>`;
+  else if(s.leveledDown) lvl.innerHTML = `<div class="summary-levelup">🌱 Stepping back to Level ${s.level} to build a stronger base — that's smart practice, not a setback.</div>`;
+  renderSkillMap();
+}
+
+/* ═══════════════════════ NAVIGATION ═══════════════════════ */
+function show(id){
+  document.querySelectorAll('.screen').forEach(el=>el.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  window.scrollTo({top:0, behavior: settings.reduceMotion?'auto':'smooth'});
+}
+document.getElementById('btnBack').addEventListener('click', ()=>{ stopTimer(); session=null; renderSkillMap(); show('s-map'); });
+document.getElementById('btnBreather').addEventListener('click', showBreather);
+document.getElementById('btnAgain').addEventListener('click', ()=>startSession(session.skill.id));
+document.getElementById('btnToMap').addEventListener('click', ()=>{ renderSkillMap(); show('s-map'); });
+
+document.addEventListener('keydown', (e)=>{
+  if(!document.getElementById('s-practice').classList.contains('active')) return;
+  if(['1','2','3','4'].includes(e.key)){
+    const btns=document.querySelectorAll('.choice-btn');
+    const idx=Number(e.key)-1;
+    if(btns[idx] && !btns[idx].disabled) btns[idx].click();
+  }
+});
+
+/* ═══════════════════════ SETTINGS PANEL WIRING ═══════════════════════ */
+const overlay=document.getElementById('overlay'), panel=document.getElementById('panel');
+document.getElementById('btnSettings').addEventListener('click', ()=>{ overlay.classList.add('open'); panel.classList.add('open'); });
+function closePanel(){ overlay.classList.remove('open'); panel.classList.remove('open'); }
+document.getElementById('btnPanelClose').addEventListener('click', closePanel);
+overlay.addEventListener('click', closePanel);
+
+document.querySelectorAll('[data-setting]').forEach(group=>{
+  const key=group.dataset.setting;
+  if(group.classList.contains('opt-row')){
+    group.querySelectorAll('.opt-btn').forEach(btn=>{
+      btn.addEventListener('click', ()=>{
+        let val=btn.dataset.val;
+        if(!isNaN(Number(val))) val=Number(val);
+        settings[key]=val;
+        saveSettings();
+      });
+    });
+  } else if(group.classList.contains('toggle')){
+    group.addEventListener('click', ()=>{
+      settings[key]=!settings[key];
+      saveSettings();
+    });
+  }
+});
+document.getElementById('btnResetProgress').addEventListener('click', ()=>{
+  if(confirm('Reset progress for every skill? This can\'t be undone.')){
+    progress={};
+    saveProgress();
+    renderSkillMap();
+    closePanel();
+  }
+});
+
+/* ═══════════════════════ INIT ═══════════════════════ */
+applySettings();
+renderSkillMap();
+</script>
+</body>
+</html>
